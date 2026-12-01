@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "Stealth Reader"
+  },
+  "extDescription": {
+    "message": "Read web novels discreetly: restyle pages as a code editor, document, spreadsheet or terminal, with a boss key and popup blocking."
+  },
+  "actionTitle": {
+    "message": "Stealth Reader"
+  },
+  "cmdBossKey": {
+    "message": "Boss key: instantly show/hide the neutral screen"
+  },
+  "cmdToggleDisguise": {
+    "message": "Turn the restyled view on/off for the current site"
+  }
+}

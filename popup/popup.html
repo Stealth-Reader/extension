@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Stealth Reader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div class="brand">Stealth Reader</div>
+    <div class="host" id="host">—</div>
+  </header>
+
+  <section id="siteSec">
+    <label class="row">
+      <span><b>Ngụy trang trang này</b><small>Đọc truyện trong giao diện công việc</small></span>
+      <input type="checkbox" id="disguise" class="sw">
+    </label>
+    <label class="row">
+      <span><b>Chặn quảng cáo &amp; popup</b><small>Chặn window.open, popunder, banner phủ màn hình</small></span>
+      <input type="checkbox" id="adblock" class="sw">
+    </label>
+    <div class="note" id="reloadNote" hidden>
+      Tải lại trang để áp dụng chặn quảng cáo.
+      <button id="reload" class="link">Tải lại</button>
+    </div>
+    <div class="stat" id="stat"></div>
+    <button id="boss" class="btn">Hiện màn hình giả ngay</button>
+  </section>
+  <p id="noSite" class="muted" hidden>Không dùng được trên trang này.</p>
+
+  <h3>Giao diện</h3>
+  <div class="themes" id="themes"></div>
+
+  <label class="field">
+    <span>Cỡ chữ <output id="fontSizeOut"></output></span>
+    <input type="range" id="fontSize" min="10" max="32" step="1">
+  </label>
+  <label class="field">
+    <span>Giãn dòng <output id="lineHeightOut"></output></span>
+    <input type="range" id="lineHeight" min="1.2" max="2.4" step="0.1">
+  </label>
+  <label class="field">
+    <span>Tiêu đề tab giả</span>
+    <input type="text" id="customTitle" placeholder="Để trống = theo giao diện">
+  </label>
+
+  <h3>Truyện tranh</h3>
+  <div class="field">
+    <span>Che ảnh <small class="muted">rê chuột vào ảnh để xem rõ</small></span>
+    <div class="seg" id="comicMask">
+      <button data-v="none">Không</button>
+      <button data-v="gray">Xám mờ</button>
+      <button data-v="blur">Làm nhòe</button>
+    </div>
+  </div>
+  <label class="row">
+    <span>Chữ đè lên ảnh<small>Phủ code / văn bản / số liệu giả lên ảnh đang bị che</small></span>
+    <input type="checkbox" id="comicCover" class="sw">
+  </label>
+  <label class="field">
+    <span>Độ rộng ảnh <output id="comicWidthOut"></output></span>
+    <input type="range" id="comicWidth" min="25" max="100" step="5">
+  </label>
+
+  <h3>Tùy chọn</h3>
+  <label class="row">
+    <span>Đóng tab quảng cáo tự mở<small>Tab mới sang tên miền khác mở ra từ trang truyện</small></span>
+    <input type="checkbox" id="closeAdTabs" class="sw">
+  </label>
+  <label class="row">
+    <span>Làm mờ khi rời cửa sổ<small>Chuột ra ngoài hoặc chuyển sang ứng dụng khác</small></span>
+    <input type="checkbox" id="blurOnLeave" class="sw">
+  </label>
+
+  <details>
+    <summary>Nâng cao</summary>
+    <label class="field">
+      <span>Tên miền quảng cáo bổ sung (mỗi dòng một tên)</span>
+      <textarea id="extraAdDomains" rows="3" placeholder="vd: quangcao-abc.com"></textarea>
+    </label>
+    <label class="field">
+      <span>Cho phép mở popup / tab tới (mỗi dòng một tên)</span>
+      <textarea id="allowPopupDomains" rows="2" placeholder="vd: dangnhap-abc.com"></textarea>
+      <small class="muted">Đã cho sẵn: Google, Facebook, Zalo, X, Telegram, Apple, Microsoft, GitHub, PayPal, MoMo, VNPay…</small>
+    </label>
+    <div class="field">
+      <span>Tên miền quảng cáo đã ghi nhận <output id="learnedCount"></output></span>
+      <ul id="learned" class="sites learned"></ul>
+      <button id="learnedClear" class="link" hidden>Xóa tất cả</button>
+    </div>
+    <div class="field"><span>Các trang đã bật</span><ul id="sites" class="sites"></ul></div>
+  </details>
+
+  <h3>Phím tắt</h3>
+  <ul class="keys" id="keys"></ul>
+  <p class="hint" id="keysHint"></p>
+
+  <footer class="support">
+    <button id="coffeeBtn" class="btn coffee" aria-expanded="false">☕ Buy me a coffee</button>
+    <div id="coffeePanel" class="coffee-panel" hidden>
+      <img src="donate.jpg" alt="Mã QR MoMo / VietQR">
+      <small class="muted">Quét bằng MoMo hoặc app ngân hàng bất kỳ (VietQR / Napas 247). Cảm ơn bạn!</small>
+    </div>
+  </footer>
+
+  <script src="../lib/shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

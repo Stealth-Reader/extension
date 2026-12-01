@@ -1,0 +1,17 @@
+{
+  "extName": {
+    "message": "Stealth Reader"
+  },
+  "extDescription": {
+    "message": "Đọc truyện kín đáo: ngụy trang trang truyện thành code editor, văn bản, bảng tính hay terminal; có boss key, chặn popup quảng cáo."
+  },
+  "actionTitle": {
+    "message": "Stealth Reader"
+  },
+  "cmdBossKey": {
+    "message": "Boss key: hiện/ẩn màn hình giả ngay lập tức"
+  },
+  "cmdToggleDisguise": {
+    "message": "Bật/tắt ngụy trang cho trang hiện tại"
+  }
+}
